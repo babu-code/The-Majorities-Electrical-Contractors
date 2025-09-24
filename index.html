@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Majorities Electrical Contractors - Leading Electrical Services in Eldoret</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.9), rgba(59, 130, 246, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f3f4f6" width="1200" height="600"/><g fill="%23e5e7eb"><circle cx="200" cy="150" r="3"/><circle cx="400" cy="200" r="2"/><circle cx="600" cy="100" r="4"/><circle cx="800" cy="250" r="3"/><circle cx="1000" cy="180" r="2"/><path d="M100,300 Q300,200 500,300 T900,300" stroke="%23d1d5db" stroke-width="2" fill="none"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #fbbf24, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* Modern Animations & Transitions */
+        .floating-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out;
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .scale-in {
+            animation: scaleIn 0.6s ease-out;
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.8s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(251, 191, 36, 0.6); }
+        }
+        
+        .rotate-in {
+            animation: rotateIn 0.8s ease-out;
+        }
+        @keyframes rotateIn {
+            from { opacity: 0; transform: rotate(-180deg) scale(0.5); }
+            to { opacity: 1; transform: rotate(0deg) scale(1); }
+        }
+        
+        .page { 
+            display: none; 
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .page.active { 
+            display: block; 
+            opacity: 1;
+        }
+        
+        /* Enhanced Card Animations */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateY(0);
+        }
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: scale(1);
+        }
+        .project-card:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Button Animations */
+        .btn-animate {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-animate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn-animate:hover::before {
+            left: 100%;
+        }
+        
+        /* Navigation Animations */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #fbbf24;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after,
+        .nav-link.text-yellow-500::after {
+            width: 100%;
+        }
+        
+        /* Form Input Animations */
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Stagger Animation for Lists */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: staggerFadeIn 0.6s ease-out forwards;
+        }
+        .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-item:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-item:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-item:nth-child(4) { animation-delay: 0.4s; }
+        .stagger-item:nth-child(5) { animation-delay: 0.5s; }
+        .stagger-item:nth-child(6) { animation-delay: 0.6s; }
+        
+        @keyframes staggerFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Parallax Effect */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* AI Chat Animation */
+        .chat-slide-up {
+            animation: chatSlideUp 0.3s ease-out;
+        }
+        @keyframes chatSlideUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        /* Typing Animation */
+        .typing::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        /* Gradient Animation */
+        .gradient-animate {
+            background: linear-gradient(-45deg, #1e3a8a, #3b82f6, #10b981, #fbbf24);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Reveal Animation on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-xl font-bold text-blue-900">⚡ The Majorities</h1>
+                        <p class="text-xs text-gray-600">Electrical Contractors</p>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showPage('home')" class="nav-link text-blue-900 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#" onclick="showPage('services')" class="nav-link text-gray-700 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition-colors">Services</a>
+                        <a href="#" onclick="showPage('portfolio')" class="nav-link text-gray-700 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition-colors">Portfolio</a>
+                        <a href="#" onclick="showPage('consultancy')" class="nav-link text-gray-700 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition-colors">Consultancy</a>
+                        <a href="#" onclick="showPage('contact')" class="nav-link text-gray-700 hover:text-yellow-500 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-yellow-500">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="showPage('home')" class="block px-3 py-2 text-blue-900 font-medium">Home</a>
+                <a href="#" onclick="showPage('services')" class="block px-3 py-2 text-gray-700 hover:text-yellow-500">Services</a>
+                <a href="#" onclick="showPage('portfolio')" class="block px-3 py-2 text-gray-700 hover:text-yellow-500">Portfolio</a>
+                <a href="#" onclick="showPage('consultancy')" class="block px-3 py-2 text-gray-700 hover:text-yellow-500">Consultancy</a>
+                <a href="#" onclick="showPage('contact')" class="block px-3 py-2 text-gray-700 hover:text-yellow-500">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-bg min-h-screen flex items-center pt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                    Powering Excellence in <span class="gradient-text">Electrical Innovation</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto">
+                    Leading electrical contractors in Eldoret, delivering cutting-edge solutions for residential, commercial, and industrial projects with unmatched expertise and reliability.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('consultancy')" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-semibold py-3 px-8 rounded-lg transition-colors">
+                        Request Consultancy
+                    </button>
+                    <button onclick="showPage('portfolio')" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-900 font-semibold py-3 px-8 rounded-lg transition-colors">
+                        View Portfolio
+                    </button>
+                    <button onclick="showPage('contact')" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-8 rounded-lg transition-colors">
+                        Contact Us
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Services Overview -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-blue-900 mb-4">Why Choose The Majorities?</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Your trusted electrical partner with proven expertise and commitment to excellence.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center p-8 stagger-item reveal">
+                        <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 bounce-in">
+                            <i class="fas fa-certificate text-yellow-600 text-2xl rotate-in"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-900 mb-3">Licensed & Certified</h3>
+                        <p class="text-gray-600">Fully licensed electrical contractors with international certifications and local compliance expertise.</p>
+                    </div>
+                    
+                    <div class="text-center p-8 stagger-item reveal">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 bounce-in">
+                            <i class="fas fa-clock text-green-600 text-2xl rotate-in"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-900 mb-3">15+ Years Experience</h3>
+                        <p class="text-gray-600">Extensive experience across residential, commercial, and industrial electrical projects in Eldoret and beyond.</p>
+                    </div>
+                    
+                    <div class="text-center p-8 stagger-item reveal">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 bounce-in">
+                            <i class="fas fa-shield-alt text-blue-600 text-2xl rotate-in"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-900 mb-3">Safety First</h3>
+                        <p class="text-gray-600">Committed to the highest safety standards with comprehensive insurance and quality guarantees.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-20 bg-blue-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white mb-4">What Our Clients Say</h2>
+                    <p class="text-xl text-blue-200 max-w-3xl mx-auto">Trusted by hundreds of satisfied customers across Eldoret and beyond.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-xl shadow-lg stagger-item reveal service-card">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star bounce-in"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.1s;"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.2s;"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.3s;"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.4s;"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">"Exceptional service! The team completed our office electrical upgrade ahead of schedule and within budget. Highly professional and reliable."</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 scale-in">
+                                <i class="fas fa-user text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-blue-900">Sarah Kimani</h4>
+                                <p class="text-sm text-gray-500">Business Owner</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg stagger-item reveal service-card">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star bounce-in"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.1s;"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.2s;"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.3s;"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.4s;"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">"The solar installation has reduced our electricity bills by 80%. The team's expertise and attention to detail were outstanding."</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 scale-in">
+                                <i class="fas fa-user text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-blue-900">David Mwangi</h4>
+                                <p class="text-sm text-gray-500">Homeowner</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-xl shadow-lg stagger-item reveal service-card">
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-500">
+                                <i class="fas fa-star bounce-in"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.1s;"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.2s;"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.3s;"></i>
+                                <i class="fas fa-star bounce-in" style="animation-delay: 0.4s;"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">"Professional consultancy helped us design an efficient electrical system for our manufacturing plant. Excellent technical knowledge."</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 scale-in">
+                                <i class="fas fa-user text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-blue-900">Grace Wanjiku</h4>
+                                <p class="text-sm text-gray-500">Plant Manager</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <section class="py-20 bg-white pt-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-blue-900 mb-4">Our Electrical Services</h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Comprehensive electrical solutions tailored to meet your specific needs with the highest standards of safety and quality.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Residential Installations -->
+                    <div class="service-card bg-gray-50 p-8 rounded-xl shadow-lg stagger-item reveal">
+                        <div class="text-yellow-500 text-4xl mb-4 bounce-in">
+                            <i class="fas fa-home floating-animation"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-900 mb-3">Residential Installations</h3>
+                        <p class="text-gray-600 mb-4">Complete home electrical systems, wiring, lighting, and smart home automation solutions for modern living.</p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                            <li>• New home wiring and electrical panels</li>
+                            <li>• Smart home automation systems</li>
+                            <li>• LED lighting installations</li>
+                            <li>• Electrical safety inspections</li>
+                        </ul>
+                        <button onclick="showPage('contact')" class="btn-animate text-yellow-500 hover:text-yellow-600 font-medium transition-all duration-300 transform hover:scale-105">Get Quote →</button>
+                    </div>
+
+                    <!-- Industrial Electrical Works -->
+                    <div class="service-card bg-gray-50 p-8 rounded-xl shadow-lg stagger-item reveal">
+                        <div class="text-yellow-500 text-4xl mb-4 bounce-in">
+                            <i class="fas fa-industry floating-animation"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-900 mb-3">Industrial Electrical Works</h3>
+                        <p class="text-gray-600 mb-4">Heavy-duty electrical installations, motor controls, and industrial automation systems for manufacturing facilities.</p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                            <li>• Industrial power distribution</li>
+                            <li>• Motor control systems</li>
+                            <li>• Factory automation</li>
+                            <li>• Emergency power systems</li>
+                        </ul>
+                        <button onclick="showPage('contact')" class="btn-animate text-yellow-500 hover:text-yellow-600 font-medium transition-all duration-300 transform hover:scale-105">Get Quote →</button>
+                    </div>
+
+                    <!-- Maintenance & Repairs -->
+                    <div class="service-card bg-gray-50 p-8 rounded-xl shadow-lg stagger-item reveal">
+                        <div class="text-yellow-500 text-4xl mb-4 bounce-in">
+                            <i class="fas fa-tools floating-animation"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-900 mb-3">Maintenance & Repairs</h3>
+                        <p class="text-gray-600 mb-4">24/7 emergency repairs, preventive maintenance, and electrical system upgrades to ensure optimal performance.</p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                            <li>• 24/7 emergency electrical repairs</li>
+                            <li>• Preventive maintenance programs</li>
+                            <li>• Electrical system upgrades</li>
+                            <li>• Troubleshooting and diagnostics</li>
+                        </ul>
+                        <button onclick="showPage('contact')" class="btn-animate text-yellow-500 hover:text-yellow-600 font-medium transition-all duration-300 transform hover:scale-105">Get Quote →</button>
+                    </div>
+
+                    <!-- Solar Power Solutions -->
+                    <div class="service-card bg-gray-50 p-8 rounded-xl shadow-lg stagger-item reveal">
+                        <div class="text-yellow-500 text-4xl mb-4 bounce-in">
+                            <i class="fas fa-solar-panel floating-animation"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-900 mb-3">Solar Power Solutions</h3>
+                        <p class="text-gray-600 mb-4">Sustainable energy solutions with solar panel installations, battery storage, and grid-tie systems.</p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                            <li>• Solar panel installations</li>
+                            <li>• Battery storage systems</li>
+                            <li>• Grid-tie solar systems</li>
+                            <li>• Solar system maintenance</li>
+                        </ul>
+                        <button onclick="showPage('contact')" class="btn-animate text-yellow-500 hover:text-yellow-600 font-medium transition-all duration-300 transform hover:scale-105">Get Quote →</button>
+                    </div>
+
+                    <!-- Commercial Projects -->
+                    <div class="service-card bg-gray-50 p-8 rounded-xl shadow-lg stagger-item reveal">
+                        <div class="text-yellow-500 text-4xl mb-4 bounce-in">
+                            <i class="fas fa-building floating-animation"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-900 mb-3">Commercial Projects</h3>
+                        <p class="text-gray-600 mb-4">Office buildings, retail spaces, and commercial facility electrical installations with modern efficiency standards.</p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                            <li>• Office building electrical systems</li>
+                            <li>• Retail space installations</li>
+                            <li>• Commercial lighting design</li>
+                            <li>• Energy efficiency upgrades</li>
+                        </ul>
+                        <button onclick="showPage('contact')" class="btn-animate text-yellow-500 hover:text-yellow-600 font-medium transition-all duration-300 transform hover:scale-105">Get Quote →</button>
+                    </div>
+
+                    <!-- Consultancy Services -->
+                    <div class="service-card bg-gray-50 p-8 rounded-xl shadow-lg stagger-item reveal">
+                        <div class="text-yellow-500 text-4xl mb-4 bounce-in">
+                            <i class="fas fa-lightbulb floating-animation"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-900 mb-3">Expert Consultancy</h3>
+                        <p class="text-gray-600 mb-4">Professional electrical consulting, system design, code compliance, and project management services.</p>
+                        <ul class="text-sm text-gray-600 mb-4 space-y-1">
+                            <li>• Electrical system design</li>
+                            <li>• Code compliance consulting</li>
+                            <li>• Project management</li>
+                            <li>• Energy audits and assessments</li>
+                        </ul>
+                        <button onclick="showPage('consultancy')" class="btn-animate text-yellow-500 hover:text-yellow-600 font-medium transition-all duration-300 transform hover:scale-105">Book Consultation →</button>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="text-center mt-16">
+                    <h3 class="text-2xl font-semibold text-blue-900 mb-4">Need a Custom Solution?</h3>
+                    <p class="text-gray-600 mb-6">We specialize in creating tailored electrical solutions for unique requirements.</p>
+                    <button onclick="showPage('contact')" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105">
+                        Contact Our Experts
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div id="portfolio" class="page">
+        <section class="py-20 bg-gray-50 pt-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-blue-900 mb-4">Our Portfolio</h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Showcasing our expertise through successful projects across residential, commercial, and industrial sectors.</p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button onclick="filterProjects('all')" class="filter-btn bg-blue-900 text-white px-6 py-2 rounded-lg font-medium transition-all">All Projects</button>
+                    <button onclick="filterProjects('residential')" class="filter-btn bg-gray-200 text-gray-700 hover:bg-blue-900 hover:text-white px-6 py-2 rounded-lg font-medium transition-all">Residential</button>
+                    <button onclick="filterProjects('commercial')" class="filter-btn bg-gray-200 text-gray-700 hover:bg-blue-900 hover:text-white px-6 py-2 rounded-lg font-medium transition-all">Commercial</button>
+                    <button onclick="filterProjects('industrial')" class="filter-btn bg-gray-200 text-gray-700 hover:bg-blue-900 hover:text-white px-6 py-2 rounded-lg font-medium transition-all">Industrial</button>
+                    <button onclick="filterProjects('solar')" class="filter-btn bg-gray-200 text-gray-700 hover:bg-blue-900 hover:text-white px-6 py-2 rounded-lg font-medium transition-all">Solar</button>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card residential bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                            <i class="fas fa-home text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2">Modern Villa Electrical System</h3>
+                            <p class="text-gray-600 mb-4">Complete electrical installation for a luxury residential property including smart home automation and energy-efficient lighting.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="inline-block bg-yellow-100 text-yellow-800 text-sm px-3 py-1 rounded-full">Residential</span>
+                                <span class="text-sm text-gray-500">Completed: 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card commercial bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                            <i class="fas fa-building text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2">Office Complex Upgrade</h3>
+                            <p class="text-gray-600 mb-4">Comprehensive electrical system upgrade for a 5-story office building with modern LED lighting and power distribution.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="inline-block bg-green-100 text-green-800 text-sm px-3 py-1 rounded-full">Commercial</span>
+                                <span class="text-sm text-gray-500">Completed: 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="project-card industrial bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                            <i class="fas fa-industry text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2">Manufacturing Plant Installation</h3>
+                            <p class="text-gray-600 mb-4">Heavy-duty electrical infrastructure for a textile manufacturing facility with automated control systems.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="inline-block bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">Industrial</span>
+                                <span class="text-sm text-gray-500">Completed: 2023</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="project-card solar bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center">
+                            <i class="fas fa-solar-panel text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2">Solar Power Installation</h3>
+                            <p class="text-gray-600 mb-4">50kW solar panel system with battery storage for a commercial warehouse, reducing energy costs by 70%.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="inline-block bg-orange-100 text-orange-800 text-sm px-3 py-1 rounded-full">Solar</span>
+                                <span class="text-sm text-gray-500">Completed: 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="project-card residential bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center">
+                            <i class="fas fa-lightbulb text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2">Smart Home Automation</h3>
+                            <p class="text-gray-600 mb-4">Advanced home automation system with voice control, smart lighting, and security integration.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="inline-block bg-yellow-100 text-yellow-800 text-sm px-3 py-1 rounded-full">Residential</span>
+                                <span class="text-sm text-gray-500">Completed: 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="project-card commercial bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center">
+                            <i class="fas fa-store text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2">Retail Chain Electrical Works</h3>
+                            <p class="text-gray-600 mb-4">Electrical installations for multiple retail outlets including specialized lighting and POS system power.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="inline-block bg-green-100 text-green-800 text-sm px-3 py-1 rounded-full">Commercial</span>
+                                <span class="text-sm text-gray-500">Completed: 2023</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 7 -->
+                    <div class="project-card industrial bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center">
+                            <i class="fas fa-cogs text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2">Factory Automation System</h3>
+                            <p class="text-gray-600 mb-4">Complete electrical automation for a food processing plant with advanced control systems and safety features.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="inline-block bg-purple-100 text-purple-800 text-sm px-3 py-1 rounded-full">Industrial</span>
+                                <span class="text-sm text-gray-500">Completed: 2023</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 8 -->
+                    <div class="project-card solar bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center">
+                            <i class="fas fa-sun text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2">Residential Solar Array</h3>
+                            <p class="text-gray-600 mb-4">15kW residential solar installation with battery backup system for complete energy independence.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="inline-block bg-orange-100 text-orange-800 text-sm px-3 py-1 rounded-full">Solar</span>
+                                <span class="text-sm text-gray-500">Completed: 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 9 -->
+                    <div class="project-card commercial bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center">
+                            <i class="fas fa-hospital text-white text-4xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-blue-900 mb-2">Hospital Electrical Infrastructure</h3>
+                            <p class="text-gray-600 mb-4">Critical electrical systems for a medical facility including emergency power and specialized medical equipment connections.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="inline-block bg-green-100 text-green-800 text-sm px-3 py-1 rounded-full">Commercial</span>
+                                <span class="text-sm text-gray-500">Completed: 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action -->
+                <div class="text-center mt-16">
+                    <h3 class="text-2xl font-semibold text-blue-900 mb-4">Ready to Start Your Project?</h3>
+                    <p class="text-gray-600 mb-6">Let us bring the same level of excellence to your electrical project.</p>
+                    <button onclick="showPage('consultancy')" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105">
+                        Schedule Consultation
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONSULTANCY PAGE -->
+    <div id="consultancy" class="page">
+        <section class="py-20 bg-white pt-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-blue-900 mb-4">Expert Electrical Consultancy</h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Get professional guidance from certified electrical engineers with over 15 years of experience in the industry.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold text-blue-900 mb-6">Why Choose Our Consultancy?</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-yellow-100 p-3 rounded-lg">
+                                    <i class="fas fa-certificate text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-blue-900">Certified Expertise</h3>
+                                    <p class="text-gray-600">Licensed electrical engineers with international certifications and local compliance knowledge.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-green-100 p-3 rounded-lg">
+                                    <i class="fas fa-clock text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-blue-900">15+ Years Experience</h3>
+                                    <p class="text-gray-600">Extensive experience across residential, commercial, and industrial electrical projects.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-blue-100 p-3 rounded-lg">
+                                    <i class="fas fa-handshake text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-blue-900">Personalized Solutions</h3>
+                                    <p class="text-gray-600">Tailored electrical solutions designed to meet your specific requirements and budget.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-purple-100 p-3 rounded-lg">
+                                    <i class="fas fa-shield-alt text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-blue-900">Code Compliance</h3>
+                                    <p class="text-gray-600">Ensuring all designs meet local and international electrical codes and safety standards.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold text-blue-900 mb-6">Book Your Consultation</h3>
+                        <form id="consultancy-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Project Type *</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                    <option value="">Select Project Type</option>
+                                    <option value="residential">Residential</option>
+                                    <option value="commercial">Commercial</option>
+                                    <option value="industrial">Industrial</option>
+                                    <option value="solar">Solar Power</option>
+                                    <option value="maintenance">Maintenance</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Project Budget Range</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                    <option value="">Select Budget Range</option>
+                                    <option value="under-100k">Under KSh 100,000</option>
+                                    <option value="100k-500k">KSh 100,000 - 500,000</option>
+                                    <option value="500k-1m">KSh 500,000 - 1,000,000</option>
+                                    <option value="1m-5m">KSh 1,000,000 - 5,000,000</option>
+                                    <option value="over-5m">Over KSh 5,000,000</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Project Description *</label>
+                                <textarea rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Describe your electrical project requirements, timeline, and any specific challenges..."></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Consultation Date *</label>
+                                <input type="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Time</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                    <option value="">Select Preferred Time</option>
+                                    <option value="morning">Morning (8:00 AM - 12:00 PM)</option>
+                                    <option value="afternoon">Afternoon (12:00 PM - 5:00 PM)</option>
+                                    <option value="evening">Evening (5:00 PM - 7:00 PM)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">
+                                Schedule Consultation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Consultation Process -->
+                <div class="mt-20">
+                    <h2 class="text-3xl font-bold text-blue-900 text-center mb-12">Our Consultation Process</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <div class="text-center">
+                            <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-yellow-600 font-bold text-xl">1</span>
+                            </div>
+                            <h3 class="font-semibold text-blue-900 mb-2">Initial Assessment</h3>
+                            <p class="text-gray-600 text-sm">We review your project requirements and schedule a consultation meeting.</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-green-600 font-bold text-xl">2</span>
+                            </div>
+                            <h3 class="font-semibold text-blue-900 mb-2">Site Visit</h3>
+                            <p class="text-gray-600 text-sm">Our experts visit your location to assess the electrical requirements and challenges.</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-blue-600 font-bold text-xl">3</span>
+                            </div>
+                            <h3 class="font-semibold text-blue-900 mb-2">Solution Design</h3>
+                            <p class="text-gray-600 text-sm">We create a customized electrical solution with detailed plans and specifications.</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-purple-600 font-bold text-xl">4</span>
+                            </div>
+                            <h3 class="font-semibold text-blue-900 mb-2">Proposal & Quote</h3>
+                            <p class="text-gray-600 text-sm">You receive a comprehensive proposal with timeline and detailed cost breakdown.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <section class="py-20 bg-gray-50 pt-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-blue-900 mb-4">Get In Touch</h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Ready to start your electrical project? Contact us today for a free consultation and quote.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Contact Information -->
+                    <div>
+                        <h2 class="text-2xl font-semibold text-blue-900 mb-8">Contact Information</h2>
+                        <div class="space-y-8">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-yellow-100 p-3 rounded-lg">
+                                    <i class="fas fa-map-marker-alt text-yellow-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-blue-900 mb-2">Office Location</h3>
+                                    <p class="text-gray-600">Eldoret Business Center<br>Uganda Road, Eldoret<br>Kenya</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-green-100 p-3 rounded-lg">
+                                    <i class="fas fa-phone text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-blue-900 mb-2">Phone Numbers</h3>
+                                    <p class="text-gray-600">Main: +254 712 345 678<br>Emergency: +254 734 567 890</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-blue-100 p-3 rounded-lg">
+                                    <i class="fas fa-envelope text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-blue-900 mb-2">Email Addresses</h3>
+                                    <p class="text-gray-600">General: info@majoritieselectrical.co.ke<br>Projects: projects@majoritieselectrical.co.ke</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-purple-100 p-3 rounded-lg">
+                                    <i class="fas fa-clock text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-blue-900 mb-2">Business Hours</h3>
+                                    <p class="text-gray-600">Monday - Friday: 8:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 4:00 PM<br>Sunday: Emergency calls only</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-red-100 p-3 rounded-lg">
+                                    <i class="fas fa-exclamation-triangle text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-blue-900 mb-2">24/7 Emergency Service</h3>
+                                    <p class="text-gray-600">For electrical emergencies, call:<br><strong>+254 734 567 890</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media Links -->
+                        <div class="mt-8">
+                            <h3 class="font-semibold text-blue-900 mb-4">Follow Us</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="bg-blue-400 text-white p-3 rounded-lg hover:bg-blue-500 transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="bg-blue-700 text-white p-3 rounded-lg hover:bg-blue-800 transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="bg-green-500 text-white p-3 rounded-lg hover:bg-green-600 transition-colors">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-semibold text-blue-900 mb-6">Send Us a Message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Service Needed</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                    <option value="">Select Service Type</option>
+                                    <option value="residential">Residential Installation</option>
+                                    <option value="commercial">Commercial Project</option>
+                                    <option value="industrial">Industrial Work</option>
+                                    <option value="solar">Solar Installation</option>
+                                    <option value="maintenance">Maintenance & Repair</option>
+                                    <option value="consultation">Consultation</option>
+                                    <option value="emergency">Emergency Service</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Subject *</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                                <textarea rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent" placeholder="Tell us about your electrical project, timeline, and any specific requirements..."></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">How did you hear about us?</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                    <option value="">Select an option</option>
+                                    <option value="google">Google Search</option>
+                                    <option value="referral">Referral from friend/family</option>
+                                    <option value="social-media">Social Media</option>
+                                    <option value="advertisement">Advertisement</option>
+                                    <option value="previous-client">Previous Client</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-blue-900 font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Map -->
+                <div class="mt-12">
+                    <h2 class="text-2xl font-semibold text-blue-900 text-center mb-8">Find Our Office</h2>
+                    <div class="bg-gray-300 h-64 rounded-xl flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-map-marked-alt text-4xl text-gray-600 mb-4"></i>
+                            <p class="text-gray-600">Interactive Map of Our Eldoret Office Location</p>
+                            <p class="text-sm text-gray-500 mt-2">Uganda Road, Eldoret Business Center</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Contact Cards -->
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-yellow-50 p-6 rounded-xl text-center">
+                        <i class="fas fa-phone text-yellow-600 text-3xl mb-4"></i>
+                        <h3 class="font-semibold text-blue-900 mb-2">Call Us Now</h3>
+                        <p class="text-gray-600 mb-4">Speak directly with our experts</p>
+                        <a href="tel:+254712345678" class="text-yellow-600 font-semibold hover:text-yellow-700">+254 712 345 678</a>
+                    </div>
+                    
+                    <div class="bg-green-50 p-6 rounded-xl text-center">
+                        <i class="fas fa-envelope text-green-600 text-3xl mb-4"></i>
+                        <h3 class="font-semibold text-blue-900 mb-2">Email Us</h3>
+                        <p class="text-gray-600 mb-4">Get detailed information via email</p>
+                        <a href="mailto:info@majoritieselectrical.co.ke" class="text-green-600 font-semibold hover:text-green-700">Send Email</a>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-6 rounded-xl text-center">
+                        <i class="fas fa-calendar text-blue-600 text-3xl mb-4"></i>
+                        <h3 class="font-semibold text-blue-900 mb-2">Schedule Visit</h3>
+                        <p class="text-gray-600 mb-4">Book a consultation appointment</p>
+                        <button onclick="showPage('consultancy')" class="text-blue-600 font-semibold hover:text-blue-700">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">⚡ The Majorities</h3>
+                    <p class="text-blue-200 mb-4">Leading electrical contractors in Eldoret, delivering excellence in every project with safety, quality, and innovation.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-blue-200 hover:text-yellow-500 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-blue-200 hover:text-yellow-500 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-blue-200 hover:text-yellow-500 transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-blue-200 hover:text-yellow-500 transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-blue-200">
+                        <li><a href="#" onclick="showPage('services')" class="hover:text-yellow-500 transition-colors">Residential Installations</a></li>
+                        <li><a href="#" onclick="showPage('services')" class="hover:text-yellow-500 transition-colors">Industrial Works</a></li>
+                        <li><a href="#" onclick="showPage('services')" class="hover:text-yellow-500 transition-colors">Maintenance & Repairs</a></li>
+                        <li><a href="#" onclick="showPage('services')" class="hover:text-yellow-500 transition-colors">Solar Solutions</a></li>
+                        <li><a href="#" onclick="showPage('consultancy')" class="hover:text-yellow-500 transition-colors">Consultancy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-blue-200">
+                        <li><a href="#" onclick="showPage('home')" class="hover:text-yellow-500 transition-colors">Home</a></li>
+                        <li><a href="#" onclick="showPage('services')" class="hover:text-yellow-500 transition-colors">Services</a></li>
+                        <li><a href="#" onclick="showPage('portfolio')" class="hover:text-yellow-500 transition-colors">Portfolio</a></li>
+                        <li><a href="#" onclick="showPage('consultancy')" class="hover:text-yellow-500 transition-colors">Consultancy</a></li>
+                        <li><a href="#" onclick="showPage('contact')" class="hover:text-yellow-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-blue-200">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Uganda Road, Eldoret</p>
+                        <p><i class="fas fa-phone mr-2"></i>+254 712 345 678</p>
+                        <p><i class="fas fa-envelope mr-2"></i>info@majoritieselectrical.co.ke</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-8 pt-8 text-center text-blue-200">
+                <p>&copy; 2024 The Majorities Electrical Contractors. All rights reserved. | Licensed Electrical Contractors in Kenya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col space-y-4">
+        <!-- WhatsApp Floating Button -->
+        <div id="whatsapp-float" class="relative group">
+            <a href="https://wa.me/254712345678?text=Hello%20The%20Majorities%20Electrical%20Contractors!%20I%20would%20like%20to%20inquire%20about%20your%20electrical%20services." 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg floating-animation transition-all duration-300 transform hover:scale-110 flex items-center justify-center">
+                <i class="fab fa-whatsapp text-xl"></i>
+            </a>
+            <!-- Tooltip -->
+            <div class="absolute right-16 top-1/2 transform -translate-y-1/2 bg-gray-800 text-white px-3 py-2 rounded-lg text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                Chat on WhatsApp
+                <div class="absolute top-1/2 -right-1 transform -translate-y-1/2 w-2 h-2 bg-gray-800 rotate-45"></div>
+            </div>
+        </div>
+        
+        <!-- AI Assistant Floating Button -->
+        <div id="ai-assistant">
+        <button id="ai-btn" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 p-4 rounded-full shadow-lg floating-animation transition-all duration-300 transform hover:scale-110">
+            <i class="fas fa-robot text-xl"></i>
+        </button>
+        
+        <!-- AI Chat Window -->
+        <div id="ai-chat" class="hidden absolute bottom-16 right-0 w-80 bg-white rounded-xl shadow-2xl border chat-slide-up">
+            <div class="bg-blue-900 text-white p-4 rounded-t-xl gradient-animate">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-robot floating-animation"></i>
+                        <span class="font-semibold">Electrical Assistant</span>
+                    </div>
+                    <button id="close-chat" class="text-white hover:text-yellow-500 transition-all duration-300 transform hover:scale-110">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-4 h-64 overflow-y-auto" id="chat-messages">
+                <div class="bg-gray-100 p-3 rounded-lg mb-3">
+                    <p class="text-sm">👋 Hello! I'm your electrical assistant. How can I help you today?</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="sendQuickMessage('What services do you offer?')" class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs hover:bg-blue-200">Services</button>
+                    <button onclick="sendQuickMessage('How can I get a quote?')" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs hover:bg-green-200">Get Quote</button>
+                    <button onclick="sendQuickMessage('Emergency electrical services?')" class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs hover:bg-red-200">Emergency</button>
+                    <button onclick="sendQuickMessage('Solar installation info?')" class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-xs hover:bg-yellow-200">Solar</button>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t">
+                <div class="flex space-x-2">
+                    <input type="text" id="chat-input" placeholder="Type your message..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                    <button onclick="sendMessage()" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 px-4 py-2 rounded-lg">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        // Page navigation functionality
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-yellow-500');
+                link.classList.add('text-gray-700');
+            });
+            
+            // Find and activate the corresponding nav link
+            const activeLink = document.querySelector(`[onclick="showPage('${pageId}')"]`);
+            if (activeLink) {
+                activeLink.classList.remove('text-gray-700');
+                activeLink.classList.add('text-yellow-500');
+            }
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu functionality
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Portfolio filtering
+        function filterProjects(category) {
+            const projects = document.querySelectorAll('.project-card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // Update button states
+            filterBtns.forEach(btn => {
+                btn.classList.remove('bg-blue-900', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-blue-900', 'text-white');
+            
+            // Filter projects
+            projects.forEach(project => {
+                if (category === 'all' || project.classList.contains(category)) {
+                    project.style.display = 'block';
+                    project.classList.add('fade-in');
+                } else {
+                    project.style.display = 'none';
+                }
+            });
+        }
+
+        // Form submissions
+        document.getElementById('consultancy-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your consultation request! We will contact you within 24 hours to schedule your appointment.');
+            this.reset();
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            this.reset();
+        });
+
+        // AI Assistant functionality
+        const aiBtn = document.getElementById('ai-btn');
+        const aiChat = document.getElementById('ai-chat');
+        const closeChat = document.getElementById('close-chat');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+
+        aiBtn.addEventListener('click', function() {
+            aiChat.classList.toggle('hidden');
+        });
+
+        closeChat.addEventListener('click', function() {
+            aiChat.classList.add('hidden');
+        });
+
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (message) {
+                addMessage(message, 'user');
+                chatInput.value = '';
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    const response = getAIResponse(message);
+                    addMessage(response, 'ai');
+                }, 1000);
+            }
+        }
+
+        function sendQuickMessage(message) {
+            addMessage(message, 'user');
+            setTimeout(() => {
+                const response = getAIResponse(message);
+                addMessage(response, 'ai');
+            }, 1000);
+        }
+
+        function addMessage(message, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = sender === 'user' ? 'bg-yellow-100 p-3 rounded-lg mb-3 ml-8' : 'bg-gray-100 p-3 rounded-lg mb-3 mr-8';
+            messageDiv.innerHTML = `<p class="text-sm">${message}</p>`;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getAIResponse(message) {
+            const responses = {
+                'What services do you offer?': 'We offer residential installations, industrial electrical works, maintenance & repairs, solar power solutions, and expert consultancy services. Would you like details about any specific service?',
+                'How can I get a quote?': 'You can get a free quote by filling out our consultation form, calling us at +254 712 345 678, or visiting our contact page. We provide detailed estimates within 24 hours!',
+                'Emergency electrical services?': 'Yes! We provide 24/7 emergency electrical services. Call us immediately at +254 734 567 890 for urgent electrical issues.',
+                'Solar installation info?': 'Our solar solutions include panel installation, battery storage, and grid-tie systems. We can reduce your electricity bills by up to 80%! Would you like to schedule a consultation?'
+            };
+            
+            for (const [key, value] of Object.entries(responses)) {
+                if (message.toLowerCase().includes(key.toLowerCase())) {
+                    return value;
+                }
+            }
+            
+            return "Thank you for your question! For detailed information, please call us at +254 712 345 678 or fill out our contact form. Our experts are ready to help you with all your electrical needs!";
+        }
+
+        // Enter key support for chat
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('revealed');
+                }
+            });
+        }
+
+        // Enhanced page transitions
+        function showPageWithAnimation(pageId) {
+            const currentPage = document.querySelector('.page.active');
+            const targetPage = document.getElementById(pageId);
+            
+            if (currentPage) {
+                currentPage.style.opacity = '0';
+                setTimeout(() => {
+                    currentPage.classList.remove('active');
+                    targetPage.classList.add('active');
+                    targetPage.style.opacity = '1';
+                    
+                    // Trigger reveal animations for new page
+                    setTimeout(() => {
+                        revealOnScroll();
+                    }, 100);
+                }, 300);
+            } else {
+                targetPage.classList.add('active');
+                targetPage.style.opacity = '1';
+                setTimeout(() => {
+                    revealOnScroll();
+                }, 100);
+            }
+        }
+
+        // Enhanced AI chat animations
+        function showAIChat() {
+            const aiChat = document.getElementById('ai-chat');
+            aiChat.classList.remove('hidden');
+            aiChat.classList.add('chat-slide-up');
+            
+            // Add typing animation to first message
+            setTimeout(() => {
+                const firstMessage = aiChat.querySelector('#chat-messages .bg-gray-100 p');
+                if (firstMessage) {
+                    firstMessage.classList.add('typing');
+                    setTimeout(() => {
+                        firstMessage.classList.remove('typing');
+                    }, 2000);
+                }
+            }, 500);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date for consultation booking to today
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            const today = new Date().toISOString().split('T')[0];
+            dateInputs.forEach(input => {
+                input.min = today;
+            });
+            
+            // Show home page by default
+            showPage('home');
+            
+            // Initialize scroll reveal
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll(); // Initial check
+            
+            // Enhanced AI button animation
+            const aiBtn = document.getElementById('ai-btn');
+            aiBtn.addEventListener('click', function() {
+                if (document.getElementById('ai-chat').classList.contains('hidden')) {
+                    showAIChat();
+                } else {
+                    document.getElementById('ai-chat').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9842b8cef1bf65ea',t:'MTc1ODcyMTUyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
